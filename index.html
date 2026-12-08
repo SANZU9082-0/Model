@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SWAT · Motion lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.146.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.146.0/examples/jsm/"}}</script>
+</head>
+<body>
+  <header><a class="brand" href="./"><span class="mark">M</span> MOTION LAB <span class="divider">/</span> <span class="muted">CHARACTER STUDY 001</span></a><span class="badge"><i></i> REALTIME 3D</span></header>
+  <main>
+    <section class="viewport" aria-label="Interactive 3D model viewer">
+      <div id="canvas"></div>
+      <div class="scene-label"><span class="eyebrow">TACTICAL SERIES</span><h1>SWAT operator<span>.</span></h1><p>Game-ready character / skeletal motion study</p></div>
+      <div class="view-tools"><button data-view="front">Front</button><button data-view="side">Side</button><button data-view="perspective" class="selected">Perspective</button></div>
+      <div id="loading" role="status"><span class="loader"></span><strong>Preparing character</strong><span id="load-detail">Loading geometry & textures…</span></div>
+      <div class="viewport-bottom"><span><i class="live-dot"></i><span id="scene-status">LOADING ASSET</span></span><span>DRAG TO ORBIT <b>·</b> SCROLL TO ZOOM <b>·</b> RIGHT DRAG TO PAN</span></div>
+    </section>
+    <aside>
+      <div class="panel-heading"><span class="eyebrow">CONTROL ROOM</span><h2>Make your move.</h2><p>Explore the character in motion.</p></div>
+      <section class="control-section"><div class="section-title"><h3>Motion</h3><span>01 — 05</span></div><div class="motions" id="motions">
+        <button data-motion="crawl" class="active" aria-pressed="true"><span class="motion-icon">⇢</span><span><strong>Low crawl</strong><small>Prone, alternating arms & legs</small></span><span class="motion-index">05</span></button>
+        <button data-motion="idle" aria-pressed="false"><span class="motion-icon">◌</span><span><strong>Idle</strong><small>Breathing & weight shift</small></span><span class="motion-index">01</span></button>
+        <button data-motion="walk"><span class="motion-icon">↗</span><span><strong>Walk cycle</strong><small>Continuous, in place</small></span><span class="motion-index">02</span></button>
+        <button data-motion="salute"><span class="motion-icon">⌁</span><span><strong>Salute</strong><small>Raise, hold & release</small></span><span class="motion-index">03</span></button>
+        <button data-motion="pose"><span class="motion-icon">⊤</span><span><strong>Original pose</strong><small>Inspect the source rig</small></span><span class="motion-index">04</span></button>
+      </div><p class="note">Procedural motions use the original skeleton. The source clip contains a single static frame.</p></section>
+      <section class="control-section"><div class="section-title"><h3>Playback</h3><output id="speed-value">1.0×</output></div><label class="sr-only" for="speed">Playback speed</label><input id="speed" type="range" min="0.25" max="2" step="0.25" value="1"><div class="range-labels"><span>0.25×</span><span>2.0×</span></div></section>
+      <section class="control-section"><div class="section-title"><h3>Viewport</h3></div><label class="toggle-row">Skeleton overlay<input id="skeleton" type="checkbox"><span class="switch"></span></label><label class="toggle-row">Wireframe<input id="wireframe" type="checkbox"><span class="switch"></span></label><label class="toggle-row">Auto-rotate<input id="rotate" type="checkbox"><span class="switch"></span></label><button class="reset" id="reset">↺ <span>Reset camera</span><kbd>R</kbd></button></section>
+      <section class="asset-info"><span class="eyebrow">ASSET DETAILS</span><dl><div><dt>Vertices</dt><dd id="vertices">—</dd></div><div><dt>Skeleton</dt><dd id="bones">—</dd></div><div><dt>Format</dt><dd>glTF 2.0 / GLB</dd></div></dl><p>Model by <a href="https://sketchfab.com/dolon56" target="_blank" rel="noreferrer">dolon56 ↗</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a></p></section>
+    </aside>
+  </main>
+  <footer><button id="play" aria-label="Pause animation" disabled>Ⅱ</button><div class="track-heading"><strong id="motion-name">Low crawl</strong><span>PROCEDURAL LOOP</span></div><label class="sr-only" for="timeline">Animation timeline</label><input id="timeline" type="range" min="0" max="1" step="0.001" value="0"><output id="time">0.00 / 4.00 s</output><span class="loop-label">↻ LOOP</span></footer>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>
